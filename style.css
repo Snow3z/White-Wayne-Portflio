@@ -1,0 +1,58 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root,:root[data-theme="night"]{--bg:#0b0b12;--tx:#f3f1f8;--mu:#9a98ab;--card:rgba(255,255,255,.07);--ln:rgba(255,255,255,.14);--pink:#f4a6c8;--g1:rgba(244,166,200,.26);--g2:rgba(110,100,255,.30);--ov:rgba(8,8,14,.9);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f6f3fa;--tx:#17141f;--mu:#6b6880;--card:rgba(0,0,0,.05);--ln:rgba(0,0,0,.13);--pink:#f08fb8;--g1:rgba(244,166,200,.55);--g2:rgba(140,150,255,.35);--ov:rgba(246,243,250,.94);color-scheme:light}
+:root[data-theme="ocean"]{--bg:#07101c;--tx:#eaf2fb;--mu:#8fa3ba;--card:rgba(255,255,255,.07);--ln:rgba(255,255,255,.14);--pink:#8ec5ff;--g1:rgba(80,160,255,.28);--g2:rgba(0,220,200,.22);--ov:rgba(5,10,18,.9);color-scheme:dark}
+:root[data-theme="lime"]{--bg:#0d100a;--tx:#f2f5e6;--mu:#a1a88c;--card:rgba(255,255,255,.07);--ln:rgba(255,255,255,.14);--pink:#d3e27a;--g1:rgba(190,220,80,.24);--g2:rgba(250,200,60,.20);--ov:rgba(8,10,6,.9);color-scheme:dark}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;background-image:radial-gradient(60% 50% at 15% 0%,var(--g1),transparent 70%),radial-gradient(55% 55% at 100% 20%,var(--g2),transparent 70%);background-repeat:no-repeat}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#1a1020;font-style:normal;font-size:14px}
+.btn{border:1px solid var(--ln);background:var(--card);color:var(--tx);font:500 14px 'Space Grotesk',sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--pink);color:#1a1020}
+.btn.pri{background:var(--pink);color:#1a1020;border-color:transparent}
+.hero{padding:50px 0 24px}
+.lbl{font-size:12px;color:var(--mu);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:14px 0 0;letter-spacing:-.03em;max-width:12em}
+h1 em{font-style:normal;color:var(--pink)}
+.tabs{position:relative;display:inline-flex;max-width:100%;overflow-x:auto;gap:2px;padding:5px;margin:0 0 24px;border-radius:999px;background:var(--card);border:1px solid var(--ln);backdrop-filter:blur(12px)}
+.tabs button{position:relative;z-index:1;flex:none;border:0;background:none;color:var(--mu);font:500 14px 'Space Grotesk',sans-serif;padding:9px 20px;border-radius:999px;cursor:pointer;transition:color .25s}
+.tabs button.on{color:#1a1020}
+.ind{position:absolute;top:5px;bottom:5px;border-radius:999px;background:var(--pink);transition:left .35s cubic-bezier(.3,1.2,.4,1),width .35s}
+.grid{columns:4 230px;column-gap:16px}
+.g{position:relative;overflow:hidden;break-inside:avoid;margin:0 0 16px;border-radius:18px;cursor:pointer;border:1px solid var(--ln);background:var(--card)}
+.g img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.3,1,.3,1)}
+.g:hover img{transform:scale(1.04)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;color:#fff;background:linear-gradient(to top,rgba(8,8,14,.88),transparent);transform:translateY(101%);transition:transform .45s cubic-bezier(.3,1,.3,1)}
+.g:hover .cap{transform:none}
+.cap b{display:block;font-size:18px;line-height:1.15}
+.cap small{display:block;margin-top:4px;font:11px 'JetBrains Mono',monospace;opacity:.75}
+@media(hover:none){.cap{transform:none}}
+.empty{border:1.5px dashed var(--ln);border-radius:24px;padding:70px 20px;text-align:center;color:var(--mu)}
+footer{margin-top:40px;font-size:11px;color:var(--mu);text-align:center}
+.ov{position:fixed;inset:0;z-index:50;background:var(--ov);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.ov.open{display:flex}
+.lbin{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+.lbin img{max-width:min(92vw,760px);max-height:64vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+input.in{background:var(--card);border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:10px 13px;font:14px 'Space Grotesk',sans-serif;min-width:0}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:18px;cursor:pointer}
+.nav.p{left:14px}.nav.n{right:14px}.x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px}
+.box{width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-radius:24px;padding:22px}
+.box h2{margin:0 0 4px;font-size:22px}.box p{margin:0 0 16px;color:var(--mu);font-size:13px}
+.ni{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.ni img{width:56px;height:80px;object-fit:cover;border-radius:10px;flex:none}
+.ni div{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.ni input{width:100%}
+.drop{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:var(--ov);font-size:26px;font-weight:700;border:3px dashed var(--pink);margin:10px;border-radius:28px}
+.drop.on{display:grid}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.themes{display:flex;gap:9px;align-items:center;padding:9px 13px;border-radius:999px;background:var(--card);border:1px solid var(--ln)}
+.dot{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;background:linear-gradient(135deg,var(--c),var(--d));outline:1px solid var(--ln);transition:transform .2s}
+.dot:hover{transform:scale(1.2)}
+.dot.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tx)}
+.btn.sm{padding:9px 14px;font:600 12px 'JetBrains Mono',monospace}
