@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>White — Posters</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i>W</i>White</div>
+    <div class="ctl"><div class="themes" id="themes"><button class="dot" data-t="night" style="--c:#f4a6c8;--d:#6a5cff"></button><button class="dot" data-t="light" style="--c:#f6f3fa;--d:#f08fb8"></button><button class="dot" data-t="ocean" style="--c:#8ec5ff;--d:#0a2a55"></button><button class="dot" data-t="lime" style="--c:#d3e27a;--d:#2b4a1a"></button></div><button class="btn sm" id="lang">EN</button><button class="btn" id="add">+ Ajouter des posters</button></div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+  </header>
+  <section class="hero">
+    <div class="lbl mono">Portfolio — Posters</div>
+    <h1>Des posters qui <em>restent en tête.</em></h1>
+  </section>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="mono">Aperçu privé : les posters ajoutés sont enregistrés dans ce navigateur uniquement.</footer>
+</div>
+
+<div class="ov" id="lb">
+  <button class="nav p" id="prev">←</button><button class="nav n" id="next">→</button>
+  <button class="btn x" id="close">Fermer ✕</button>
+  <div class="lbin">
+    <img id="lbimg" alt="">
+    <div class="row"><input class="in" id="et" placeholder="Nom du poster"><input class="in" id="ec" placeholder="Catégorie (optionnel)"></div>
+    <button class="btn" id="del">Supprimer ce poster</button>
+  </div>
+</div>
+
+<div class="ov" id="nm">
+  <div class="box">
+    <h2>Donne un nom à tes posters</h2>
+    <p>Choisis le nom qui s’affichera au survol. La catégorie est optionnelle et crée des onglets.</p>
+    <div id="nlist"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="ncancel">Annuler</button><button class="btn pri" id="nok">Ajouter à la galerie</button></div>
+  </div>
+</div>
+<div class="drop" id="drop">Dépose tes posters ici</div>
+
+<script src="posters.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
